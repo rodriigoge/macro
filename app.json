@@ -9,7 +9,10 @@
     "scheme": "macro",
     "icon": "./assets/icon/icon.png",
     "userInterfaceStyle": "automatic",
-    "platforms": ["android", "ios"],
+    "platforms": [
+      "android",
+      "ios"
+    ],
     "plugins": [
       "expo-router",
       "expo-sqlite",
@@ -40,7 +43,10 @@
       }
     },
     "extra": {
-      "router": {}
+      "router": {},
+      "eas": {
+        "projectId": "de615e77-da95-4d45-8f51-603f8f5278a9"
+      }
     },
     "owner": "rodrigoge"
   }

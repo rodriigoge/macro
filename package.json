@@ -5,7 +5,7 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
+    "android": "expo run:android",
     "build:preview": "npx eas-cli@latest build --profile preview --platform android",
     "update:preview": "npx eas-cli@latest update --channel preview --environment preview",
     "typecheck": "tsc --noEmit",
