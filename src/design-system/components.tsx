@@ -30,11 +30,14 @@ export function Button({
   icon,
   loading = false,
   disabled = false,
+  color,
   style,
 }: {
   label: string;
   onPress?: () => void;
   variant?: ButtonVariant;
+  /** Text and icon color, for buttons placed on a dark or tinted card. */
+  color?: string;
   icon?: IconName;
   loading?: boolean;
   disabled?: boolean;
@@ -44,13 +47,14 @@ export function Button({
   const colors = useColors();
   const blocked = disabled || loading;
   const fg =
-    variant === 'primary'
+    color ??
+    (variant === 'primary'
       ? colors.onPrimary
       : variant === 'peach'
         ? colors.peachInk
         : variant === 'danger'
           ? colors.danger
-          : colors.ink;
+          : colors.ink);
   return (
     <Pressable
       accessibilityRole="button"

@@ -340,7 +340,8 @@ export default function Register() {
               variant="outline"
               disabled={!items.length}
               onPress={() => setFavSheet(true)}
-              style={{ flex: 1, borderColor: colors.inkSecondary }}
+              color={colors.onPrimary}
+              style={{ flex: 1, borderColor: colors.onPrimary }}
             />
             <Button
               label={editingId ? 'Salvar alterações' : 'Salvar'}
