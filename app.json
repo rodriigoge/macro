@@ -1,0 +1,47 @@
+{
+  "expo": {
+    "name": "Macro",
+    "slug": "macro",
+    "version": "0.1.0",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "scheme": "macro",
+    "icon": "./assets/icon/icon.png",
+    "userInterfaceStyle": "automatic",
+    "platforms": ["android", "ios"],
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon/splash-icon.png",
+          "imageWidth": 140,
+          "resizeMode": "contain",
+          "backgroundColor": "#1F1D1A",
+          "dark": {
+            "image": "./assets/icon/splash-icon.png",
+            "backgroundColor": "#151412"
+          }
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "com.macro.app"
+    },
+    "android": {
+      "package": "com.macro.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon/adaptive-foreground.png",
+        "monochromeImage": "./assets/icon/adaptive-monochrome.png",
+        "backgroundColor": "#1F1D1A"
+      }
+    },
+    "extra": {
+      "router": {}
+    },
+    "owner": "rodrigoge"
+  }
+}
