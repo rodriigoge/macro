@@ -139,15 +139,17 @@ describe('portions', () => {
 describe('diary rules', () => {
   it('picks the meal type by time like the chat', () => {
     expect(mealTypeForTime(6, 0)).toBe('cafe');
-    expect(mealTypeForTime(10, 45)).toBe('lanche_manha');
-    expect(mealTypeForTime(12, 40)).toBe('almoco');
+    expect(mealTypeForTime(9, 30)).toBe('lanche_manha');
+    expect(mealTypeForTime(12, 0)).toBe('almoco');
     expect(mealTypeForTime(14, 30)).toBe('lanche_tarde');
-    expect(mealTypeForTime(20, 30)).toBe('jantar');
+    expect(mealTypeForTime(16, 0)).toBe('lanche_tarde');
+    expect(mealTypeForTime(18, 30)).toBe('jantar');
     expect(mealTypeForTime(21, 30)).toBe('ceia');
   });
 
   it('flags carbs only past 15% of the meal target', () => {
-    expect(carbCheck('almoco', 55)).toBe('ok');
+    expect(carbCheck('almoco', 50)).toBe('ok');
+    expect(carbCheck('almoco', 55)).toBe('over');
     expect(carbCheck('jantar', 120)).toBe('over');
     expect(carbCheck('suplemento', 40)).toBe('none');
   });

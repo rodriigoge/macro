@@ -20,11 +20,12 @@ import { useDiary } from '../../src/features/diary/DiaryProvider';
 import {
   BMR,
   CARB_DAY,
+  CARB_SNACK_2,
   CARB_TARGETS,
   GOALS,
   MEAL_LABELS,
 } from '../../src/features/diary/goals';
-import { formatKcal } from '../../src/features/diary/nutrition';
+import { formatGrams, formatKcal } from '../../src/features/diary/nutrition';
 import type { MealType } from '../../src/features/diary/types';
 
 export default function Profile() {
@@ -105,10 +106,11 @@ export default function Profile() {
           {(Object.keys(CARB_TARGETS) as MealType[]).map((t) =>
             line(MEAL_LABELS[t], `~${CARB_TARGETS[t]} g`),
           )}
+          {line('Lanche 2 (16h, opcional)', `~${formatGrams(CARB_SNACK_2)} g`)}
         </Card>
         <Text style={[type.caption, { color: colors.inkSecondary }]}>
-          A folha do plano diz 367 g no total; as refeições somam ~{CARB_DAY} g.
-          Vale confirmar com a nutri.
+          Plano da nutri de 14/01/2026. O Lanche 2 é registrado como outro
+          lanche da tarde.
         </Text>
       </View>
 

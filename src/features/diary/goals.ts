@@ -22,20 +22,26 @@ export const GOALS = {
   stepsMin: 7000,
 };
 
-/** Carbohydrate target per meal in the plan (grams). */
+/**
+ * Carbohydrate target per meal in the plan of 14/01/2026 (grams). The
+ * afternoon snack is Lanche 1 (14h30); Lanche 2 (16h) is optional and is
+ * logged as another afternoon snack.
+ */
 export const CARB_TARGETS: Partial<Record<MealType, number>> = {
-  cafe: 48,
-  lanche_manha: 29,
-  almoco: 51,
-  lanche_tarde: 16,
-  jantar: 52,
-  ceia: 75,
+  cafe: 53,
+  lanche_manha: 38,
+  almoco: 44,
+  lanche_tarde: 35,
+  jantar: 44,
+  ceia: 19,
 };
 
-/** Sum of the per-meal targets (the plan's sheet says 367 g: pending). */
-export const CARB_DAY = Object.values(CARB_TARGETS).reduce(
-  (a, b) => a + (b ?? 0),
-  0,
+/** Lanche 2 (16h), optional. */
+export const CARB_SNACK_2 = 28.5;
+
+/** The day's carbohydrate, Lanche 2 included, as the plan adds it up. */
+export const CARB_DAY = Math.round(
+  Object.values(CARB_TARGETS).reduce((a, b) => a + (b ?? 0), 0) + CARB_SNACK_2,
 );
 
 export const MEAL_ORDER: MealType[] = [
@@ -147,15 +153,15 @@ export const ACTIVITY_PRESETS: {
   },
 ];
 
-/** Substitutions in the plan, by group (shown on a food). */
+/** Substitutions in the plan of 14/01/2026, by group (shown on a food). */
 export const PLAN_SUBSTITUTIONS: Record<number, string> = {
-  1: 'Folhas cruas à vontade · cenoura ralada ou pepino 1 col servir · tomate 4 fatias.',
-  2: 'Legumes cozidos 1 col sopa: abobrinha, brócolis, chuchu, couve-flor, vagem…',
-  3: 'Arroz 4 col sopa · batata-doce 1 col grande · mandioca 1 col servir · macarrão 2 pegadores · purê 1 col servir.',
-  4: 'Feijão com caldo 1 concha · lentilha 1 concha · grão-de-bico 4 col sopa.',
-  5: 'Filé de frango · bife até 100 g · peixe 1 filé · ovos 2 a 3 por semana. Carne vermelha no máx. 2x/semana.',
-  6: 'Pão integral 2 fatias · bisnaguinha 2 · torrada integral 3 · aveia 2 col sopa · Pit Stop 1 pacote.',
-  7: 'Leite integral 200 ml · desnatado 300 ml · iogurte natural 1 · mussarela 1 fatia · minas 1 fatia média.',
-  8: 'Maçã 1 · pera 1 · banana prata 1 · mamão 1 fatia · 12 morangos · 15 uvas · 2 fatias de melão.',
-  9: 'Castanha-do-pará 3 · nozes 3 · amêndoas 3.',
+  1: 'Salada de folhas claras e escuras · tomate · cenoura crua ralada 2 col sopa (ou beterraba).',
+  2: 'Legumes cozidos 1 col servir: abobrinha, chuchu, vagem, mogango, brócolis, couve-flor ou couve.',
+  3: 'Arroz integral 3 col sopa ou batata-doce ou abóbora · arroz branco 3 col sopa ou batata, mandioquinha ou mandioca.',
+  4: 'Feijão cozido 1 concha.',
+  5: 'Almoço: filé de frango 140 g · jantar: filé de peixe 120 g · lanche: frango desfiado 3 col sopa ou atum sólido · ovos 1 a 2.',
+  6: 'Pão francês integral 1 ou pão integral zero açúcar 2 fatias ou tapioca 3 col sopa com 1 col chá de chia · farelo de aveia 2 col sopa.',
+  7: 'Leite desnatado 1 copo (240 ml no café, 200 ml na ceia) · queijo minas 40 g (2 fatias) · iogurte natural 1 unidade.',
+  8: 'Maçã 1 (café e colação) · banana prata 1 (lanche 1) · frutas vermelhas ½ xícara (50 g) no shake.',
+  9: 'Pasta de amendoim integral 1 col sopa · semente de abóbora 1 col sopa.',
 };

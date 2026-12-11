@@ -64,7 +64,6 @@ Expo SDK 57 (development build) · React Native 0.86 · TypeScript · Expo Route
 
 ## Pendências
 
-- Total de carbo do plano: as refeições somam ~271 g, a folha diz 367 g.
 - Login no projeto diario-fitness é outro projeto de Auth: a conta Google é a mesma, mas o login não é compartilhado com Ritmo/Contta/Halter.
 
 ## Referências e layout

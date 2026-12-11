@@ -146,11 +146,13 @@ export function describeItems(items: MealItem[]): string {
 /** Meal type from the time, as in the diário: café before 9h, … */
 export function mealTypeForTime(hours: number, minutes = 0): MealType {
   const t = hours * 60 + minutes;
-  if (t < 9 * 60) return 'cafe';
-  if (t < 11 * 60 + 30) return 'lanche_manha';
-  if (t < 14 * 60 + 30) return 'almoco';
-  if (t < 18 * 60) return 'lanche_tarde';
-  if (t < 21 * 60 + 30) return 'jantar';
+  // Halfway between the plan's times: café 6h, colação 9h30, almoço 12h,
+  // lanches 14h30 and 16h, jantar 18h30, ceia 21h30.
+  if (t < 7 * 60 + 45) return 'cafe';
+  if (t < 10 * 60 + 45) return 'lanche_manha';
+  if (t < 13 * 60 + 15) return 'almoco';
+  if (t < 17 * 60 + 15) return 'lanche_tarde';
+  if (t < 20 * 60) return 'jantar';
   return 'ceia';
 }
 
